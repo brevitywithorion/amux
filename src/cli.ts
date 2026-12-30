@@ -48,6 +48,9 @@ program
   .option("--to <agent>", "目标 Agent: codex 或 antigravity（不填则自动识别反向注入）")
   .option("--from <agent>", "源 Agent: codex 或 antigravity")
   .action(async (o) => {
+    if (o.all && o.workspace !== undefined) {
+      throw new Error("Cannot combine -a/--all with -w/--workspace. Choose either all projects or one workspace.");
+    }
     const { listContextProjects } = await import("./core/engine.js");
     if (o.all) {
       console.log(pc.bold(`amux mirror --all`) + pc.dim(` · 正在对本机所有项目执行全量会话克隆...`));
