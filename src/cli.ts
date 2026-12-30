@@ -134,7 +134,13 @@ projects
       console.log(pc.cyan(`\n待执行变更（${res.plan.actions.length}）：`));
       for (const a of res.plan.actions) console.log(`  ${describeAction(a)}`);
       console.log(pc.dim("\n执行 `amux projects sync --yes` 应用变更"));
-    } else {
+    }
+    if (res.plan.heldDeletes.length) {
+      console.log(pc.red(`\n已暂停的删除（${res.plan.heldDeletes.length}）：超过单次安全阈值，不会自动应用：`));
+      for (const a of res.plan.heldDeletes) console.log(`  ${describeAction(a)}`);
+      console.log(pc.dim("确认无误后执行 `amux projects sync --yes --force-delete` 放行"));
+    }
+    if (!res.plan.actions.length && !res.plan.heldDeletes.length) {
       console.log(pc.green("\n✔ 两端项目已完全对齐，无需操作。"));
     }
   });
